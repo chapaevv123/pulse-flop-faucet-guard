@@ -1,0 +1,21 @@
+{
+  "name": "pulse-flop-faucet-guard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Offline FLOP Testnet faucet response diagnostics",
+  "engines": { "node": ">=22" },
+  "files": ["dist", "README.md", "LICENSE"],
+  "bin": { "pulse-flop-faucet-guard": "dist/src/cli.js" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/test/classifier.test.js dist/test/state.test.js dist/test/cli.test.js",
+    "test:coverage": "npm run build && node --experimental-test-coverage --test-coverage-include=dist/src/classifier.js --test-coverage-include=dist/src/state.js --test-coverage-lines=90 --test-coverage-branches=90 --test dist/test/classifier.test.js dist/test/state.test.js dist/test/cli.test.js",
+    "check": "npm run test:coverage"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.30",
+    "typescript": "5.8.3"
+  }
+}

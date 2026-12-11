@@ -1,0 +1,10 @@
+{
+  "observations": [
+    {
+      "route": "claim",
+      "httpStatus": 503,
+      "body": { "reason": "faucet_busy", "action": "retry_later", "queue": "busy", "retryAfterSeconds": 30 },
+      "headers": { "Retry-After": "30", "CF-Ray": "0123456789abcdef-ABC" }
+    }
+  ]
+}

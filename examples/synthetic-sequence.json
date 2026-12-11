@@ -1,0 +1,21 @@
+{
+  "observations": [
+    {
+      "route": "claim",
+      "httpStatus": 503,
+      "body": { "reason": "faucet_busy", "action": "retry_later" },
+      "headers": { "Retry-After": "22" }
+    },
+    {
+      "route": "claim",
+      "httpStatus": 202,
+      "body": { "status": "pending", "success": false, "receipt": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" },
+      "headers": { "Retry-After": "3" }
+    },
+    {
+      "route": "status",
+      "httpStatus": 200,
+      "body": { "status": "included", "success": true, "txHash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "amount": 10 }
+    }
+  ]
+}
