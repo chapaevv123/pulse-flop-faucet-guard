@@ -7,4 +7,4 @@
 - Tests use synthetic fixtures and local mocks only. No real faucet POST, blockchain transaction, keystore or Router protected journal belongs in this repository.
 - Keep upstream FLOP protocol claims linked to published sources. Do not copy unpublished FLOP implementation code.
 - Web input is processed in memory only. No fetch, RPC, analytics, storage APIs, wallet connect, remote scripts, or unsafe DOM HTML.
-- Keep the GitHub Pages deployment job disabled until the owner separately authorizes public deployment. Build artifacts alone are allowed.
+- The owner authorized v0.2.0 public GitHub Pages deployment on 12 December 2026. Keep deployment limited to the reviewed `main` branch and require successful CI and public smoke tests for subsequent changes. Community posting still requires separate approval.

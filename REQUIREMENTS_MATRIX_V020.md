@@ -1,6 +1,8 @@
 # Pulse FLOP Faucet Guard Web v0.2.0 — requirements matrix
 
-Source: the complete initial Web v0.2.0 request and the subsequent six-defect independent-audit request are available in this conversation. No section of those requests is missing. Results below describe this local working tree. `PASS` means a local test or command ran successfully; `REVIEWED` means source/configuration was inspected without a live public deployment; `PENDING` means owner action or a new independent audit is required.
+This is the preserved pre-publication audit snapshot. Current remote CI, Pages deployment, and live browser verification are recorded in `PROJECT_STATUS.md` and `DEPLOYMENT_PLAN_V020.md`.
+
+Source: the complete initial Web v0.2.0 request and the subsequent six-defect independent-audit request are available in this conversation. No section of those requests is missing. Results below describe the local audit tree at that time. `PASS` means a local test or command ran successfully; `REVIEWED` means source/configuration was inspected without a live public deployment; `PENDING` means owner action or a new independent audit was required then.
 
 | ID | Requirement | Implementation / file | Test or evidence | Result / status |
 |---|---|---|---|---|
