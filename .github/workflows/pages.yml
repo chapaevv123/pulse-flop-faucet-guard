@@ -19,7 +19,7 @@ jobs:
         with:
           path: web-dist
   deploy:
-    if: ${{ false }} # Enable only after separate owner approval and Pages configuration.
+    if: ${{ github.ref == 'refs/heads/main' }}
     needs: build
     runs-on: ubuntu-latest
     permissions:
