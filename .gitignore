@@ -1,7 +1,15 @@
 node_modules/
 dist/
 coverage/
+web-dist/
+test-results/
+playwright-report/
+e2e/*.png
+review-evidence/
+.npm-audit-cache/
+PULSE_FLOP_WEB_REVIEW.zip
+PULSE_FLOP_WEB_V020_FINAL_AUDIT.zip
+PULSE_FLOP_WEB_V020_FINAL_AUDIT.zip.sha256
 *.log
 *.local.json
 .env*
-!.env.example

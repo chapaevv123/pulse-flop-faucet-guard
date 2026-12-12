@@ -48,3 +48,20 @@ test('CLI rejects invalid input and forbidden transitions with fixed errors', ()
     assert.equal(forbidden.stderr,'FORBIDDEN_TERMINAL_REVERSAL\n');
   } finally { rmSync(dir,{recursive:true,force:true}); }
 });
+
+test('CLI and shared web parser agree; ambiguous outer JSON is rejected', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'faucet guard '));
+  try {
+    const cli = join(process.cwd(), 'dist', 'src', 'cli.js');
+    const file = join(dir, 'sequence.json');
+    const source = '[{"httpStatus":503,"rawBody":"{\\"reason\\":\\"faucet_busy\\",\\"action\\":\\"retry_later\\",\\"queue\\":\\"busy\\"}"}]';
+    writeFileSync(file, source);
+    const output = spawnSync(process.execPath, [cli, file], { encoding: 'utf8' });
+    assert.equal(output.status, 0, output.stderr);
+    assert.equal(JSON.parse(output.stdout).observations[0].code, 'EDGE_BUSY_REFUSAL');
+    writeFileSync(file, '[{"httpStatus":503,"httpStatus":200,"body":{}}]');
+    const duplicate = spawnSync(process.execPath, [cli, file], { encoding: 'utf8' });
+    assert.equal(duplicate.status, 2);
+    assert.equal(duplicate.stderr, 'INPUT_INVALID_OR_UNREADABLE\n');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});

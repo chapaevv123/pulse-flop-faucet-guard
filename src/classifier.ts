@@ -1,4 +1,5 @@
 /** Offline classification of one observed Testnet faucet HTTP exchange. */
+import { parseStrictJson } from './input.js';
 export type Admission =
   | 'UNKNOWN' | 'EDGE_REFUSED' | 'REFUSED_ORIGIN_UNPROVEN'
   | 'RATE_LIMITED' | 'PENDING' | 'TRANSFER_REPORTED';
@@ -39,38 +40,6 @@ export interface Classification {
 type Row = Record<string, unknown>;
 const isRow = (value: unknown): value is Row =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
-
-/** JSON.parse keeps the last duplicate property. Detect duplicates without interpreting values. */
-function hasDuplicateJsonKey(raw: string): boolean {
-  type Frame = { kind: 'object'; keys: Set<string>; expectsKey: boolean } | { kind: 'array' };
-  const stack: Frame[] = [];
-  for (let i = 0; i < raw.length; i++) {
-    const char = raw[i];
-    if (char === '"') {
-      const start = i++;
-      for (; i < raw.length; i++) {
-        if (raw[i] === '\\') { i++; continue; }
-        if (raw[i] === '"') break;
-      }
-      const frame = stack.at(-1);
-      if (frame?.kind === 'object' && frame.expectsKey) {
-        const key: string = JSON.parse(raw.slice(start, i + 1));
-        if (frame.keys.has(key)) return true;
-        frame.keys.add(key);
-        frame.expectsKey = false;
-      }
-      continue;
-    }
-    if (char === '{') stack.push({kind:'object',keys:new Set<string>(),expectsKey:true});
-    else if (char === '[') stack.push({kind:'array'});
-    else if (char === '}' || char === ']') stack.pop();
-    else if (char === ',') {
-      const frame = stack.at(-1);
-      if (frame?.kind === 'object') frame.expectsKey = true;
-    }
-  }
-  return false;
-}
 
 function header(headers: unknown, name: string): unknown {
   if (!isRow(headers)) return undefined;
@@ -158,12 +127,10 @@ export function classifyResponse(observation: Observation): Classification {
       return base;
     }
     try {
-      body = JSON.parse(observation.rawBody);
-      if (hasDuplicateJsonKey(observation.rawBody)) {
-        base.code = 'DUPLICATE_JSON_KEY'; return base;
-      }
+      body = parseStrictJson(observation.rawBody, 65_536);
     }
-    catch { base.code = 'MALFORMED_JSON'; return base; }
+    catch (error) { base.code = error instanceof Error && (error.message === 'DUPLICATE_JSON_KEY' || error.message === 'JSON_DEPTH_LIMIT')
+      ? error.message : 'MALFORMED_JSON'; return base; }
   }
   if (!isRow(body)) { base.code = 'BODY_NOT_OBJECT'; return base; }
   const route = observation.route === undefined ? 'claim' : observation.route;

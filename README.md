@@ -1,12 +1,34 @@
 # Pulse FLOP Faucet Guard
 
+## Web v0.2.0 (implemented locally; not published)
+
+The browser app offers single-response and sequence analysis, local CLI-compatible JSON import, synthetic examples, and sanitized Markdown/JSON export. On a future approved GitHub Pages deployment it is intended for `https://chapaevv123.github.io/pulse-flop-faucet-guard/`. The public site has **not** been deployed in this work.
+
+For a short end-user walkthrough, see [WEB_QUICK_START.md](WEB_QUICK_START.md). For the approval-gated publication steps, see [DEPLOYMENT_PLAN_V020.md](DEPLOYMENT_PLAN_V020.md).
+
+```sh
+npm ci
+npm run web:dev
+npm run web:build
+npm run web:preview
+npm run test:e2e
+```
+
+The E2E command starts and stops a local production preview. On Windows it uses installed Microsoft Edge through Playwright; on Linux install Playwright Chromium with `npx playwright install chromium` before running it.
+
+Vite emits `web-dist/` with the repository Pages base path. The prepared Pages workflow builds an artifact by manual dispatch; its deployment job is explicitly disabled pending owner approval. The input stays in browser memory, with no application fetch, tracking, storage, or third-party assets. GitHub Pages would still receive ordinary site-loading HTTP requests. Exports include only allowlisted classification and state fields; review them before sharing. Do not paste credentials, signatures, private keys, or full HAR files. The tool cannot verify a response's authenticity, confirm that observations share an address and nonce, or independently establish a finalized chain transfer. The nonce remains locked and funds remain unspendable in all outputs.
+
+The CLI and browser share strict JSON input parsing. Duplicate object keys, including escaped spellings, are rejected before `JSON.parse` can discard them. Limits are 1 MB per imported file, 100 observations, 64 levels of JSON depth, and 64 KB per raw response. Input errors never authorize retry or a new nonce.
+
+The local audit trail for this Web version is in [REQUIREMENTS_MATRIX_V020.md](REQUIREMENTS_MATRIX_V020.md) and [FINAL_AUDIT_REPORT_V020.md](FINAL_AUDIT_REPORT_V020.md). The uniquely named review ZIP is generated locally and is not a published release.
+
 An offline, read-only diagnostic tool for FLOP Testnet agent-claim responses. It classifies local JSON observations and produces a public-safe Markdown report. It never connects to a faucet or blockchain RPC, signs, submits, polls, chooses a new nonce, or retries.
 
 This is an independent community project, not a FLOP Labs client or protocol authority.
 
 ## Install and run
 
-Requires Node.js 22 or later. Development dependencies are TypeScript and Node type definitions only.
+Requires Node.js 22 or later. Development dependencies include TypeScript, Vite, Playwright, and Node type definitions.
 
 ```sh
 npm ci

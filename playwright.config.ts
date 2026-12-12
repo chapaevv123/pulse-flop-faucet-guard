@@ -1,0 +1,2 @@
+import { defineConfig } from '@playwright/test';
+export default defineConfig({ testDir: './e2e', use: { baseURL: 'http://127.0.0.1:4173/pulse-flop-faucet-guard/', browserName: 'chromium', channel: process.platform === 'win32' ? 'msedge' : undefined }, webServer: process.env.E2E_EXTERNAL_SERVER ? undefined : { command: 'node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4173', url: 'http://127.0.0.1:4173/pulse-flop-faucet-guard/', reuseExistingServer: true, timeout: 30_000 }, reporter: 'list' });

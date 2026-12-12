@@ -2,6 +2,7 @@
 import { readFileSync, statSync } from 'node:fs';
 import { analyze, renderMarkdown } from './report.js';
 import type { Observation } from './classifier.js';
+import { parseObservations, MAX_INPUT_BYTES } from './input.js';
 
 function main(args: string[]): number {
   if (args.length < 1 || args.length > 2 || args[1] !== undefined && args[1] !== '--markdown') {
@@ -9,14 +10,8 @@ function main(args: string[]): number {
     return 2;
   }
   try {
-    if (statSync(args[0]!).size > 1_048_576) throw new Error('INPUT_LIMIT');
-    const value: unknown = JSON.parse(readFileSync(args[0]!, 'utf8'));
-    const rows = Array.isArray(value) ? value : value !== null && typeof value === 'object'
-      && 'observations' in value ? (value as { observations: unknown }).observations : null;
-    if (!Array.isArray(rows) || rows.length > 1000
-        || rows.some(row => row === null || typeof row !== 'object' || Array.isArray(row)))
-      throw new Error('INPUT_SHAPE');
-    const observations = rows as Observation[];
+    if (statSync(args[0]!).size > MAX_INPUT_BYTES) throw new Error('INPUT_LIMIT');
+    const observations: Observation[] = parseObservations(readFileSync(args[0]!, 'utf8'));
     process.stdout.write(args[1] === '--markdown' ? renderMarkdown(observations)
       : JSON.stringify(analyze(observations), null, 2) + '\n');
     return 0;
